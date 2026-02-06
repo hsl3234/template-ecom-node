@@ -1,0 +1,62 @@
+services:
+  # MongoDB база данных
+  mongodb:
+    image: mongo:7.0
+    container_name: shopstore-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: shopstore
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_config:/data/configdb
+    networks:
+      - shopstore-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Backend приложение
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shopstore-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/shopstore
+      # Опционально: автоматический запуск миграций и сидов при старте
+      # - RUN_MIGRATIONS=true
+      # - RUN_SEEDS=true
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - shopstore-network
+    volumes:
+      # Монтирование для миграций и сидов (опционально)
+      - ./src/database:/app/src/database:ro
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/products', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+
+networks:
+  shopstore-network:
+    driver: bridge

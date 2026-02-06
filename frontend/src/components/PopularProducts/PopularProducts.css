@@ -1,0 +1,224 @@
+.popular-products-section {
+  padding: 4rem 0;
+  background: #f8f9fa;
+}
+
+.popular-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.popular-card {
+  position: relative;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.popular-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.popular-card-image {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-placeholder {
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: #ff6b6b;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+
+.popular-favorite-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.popular-favorite-btn:hover {
+  background: white;
+  transform: scale(1.1);
+}
+
+.popular-favorite-btn svg {
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.popular-favorite-btn.favorited svg {
+  color: #e91e63;
+  fill: #e91e63;
+}
+
+.popular-favorite-btn:hover svg {
+  color: #e91e63;
+}
+
+.popular-card-content {
+  padding: 1.5rem;
+}
+
+.popular-views {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.popular-card-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  min-height: 3rem;
+}
+
+.popular-card-price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 1rem;
+}
+
+.popular-card-button {
+  width: 100%;
+  padding: 0.75rem;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.popular-card-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.popular-card-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Планшет */
+@media (max-width: 1024px) {
+  .popular-products-section {
+    padding: 3rem 0;
+  }
+
+  .popular-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.75rem;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .popular-products-section {
+    padding: 2rem 0;
+  }
+
+  .popular-grid {
+    grid-template-columns: repeat(auto-fill, minmax(calc(50% - 0.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .popular-card-image {
+    height: 180px;
+  }
+
+  .popular-card-content {
+    padding: 1.25rem;
+  }
+
+  .popular-card-name {
+    font-size: 1.1rem;
+    min-height: auto;
+  }
+
+  .popular-card-price {
+    font-size: 1.35rem;
+  }
+
+  .popular-favorite-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .popular-favorite-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .popular-products-section {
+    padding: 1.5rem 0;
+  }
+
+  .popular-grid {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .popular-card-image {
+    height: 160px;
+  }
+
+  .popular-card-content {
+    padding: 1rem;
+  }
+
+  .popular-card-name {
+    font-size: 1rem;
+  }
+
+  .popular-card-price {
+    font-size: 1.25rem;
+  }
+}
+

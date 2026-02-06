@@ -1,0 +1,88 @@
+.brands-section {
+  padding: 4rem 0;
+  background: white;
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.brand-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: #f8f9fa;
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.brand-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+  background: white;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.15);
+}
+
+.brand-name {
+  text-align: center;
+}
+
+/* Планшет */
+@media (max-width: 1024px) {
+  .brands-section {
+    padding: 3rem 0;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .brand-card {
+    padding: 1.75rem 1rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .brands-section {
+    padding: 2rem 0;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .brand-card {
+    padding: 1.5rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .brands-section {
+    padding: 1.5rem 0;
+  }
+
+  .brands-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.75rem;
+  }
+
+  .brand-card {
+    padding: 1.25rem 0.75rem;
+    font-size: 0.9rem;
+  }
+}
+

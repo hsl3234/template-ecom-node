@@ -1,0 +1,86 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.catalog-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.catalog-sidebar {
+  flex-shrink: 0;
+  width: 280px;
+}
+
+.catalog-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+/* Планшет */
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 1.5rem 0;
+  }
+
+  .catalog-layout {
+    gap: 1.5rem;
+  }
+
+  .catalog-sidebar {
+    width: 250px;
+  }
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem 0;
+  }
+
+  .catalog-layout {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .catalog-sidebar {
+    display: none; /* Скрываем sidebar на мобильных, используем модальное окно */
+  }
+
+  .loading {
+    padding: 40px 15px;
+    font-size: 1rem;
+  }
+}
+
+/* Маленькие мобильные устройства */
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.75rem 0;
+  }
+
+  .catalog-layout {
+    gap: 0.75rem;
+  }
+
+  .loading {
+    padding: 30px 10px;
+    font-size: 0.9rem;
+  }
+}
+
